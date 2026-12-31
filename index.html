@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Anvi ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #4a0d23, #1e0310 60%, #0d0107);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 105, 145, 0.55);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) scale(1.3) rotate(25deg); opacity: 0; }
+    }
+
+    /* Intro Cover Screen */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #59112c 0%, #1c020e 85%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 100;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-heart {
+      font-size: 76px;
+      animation: pulse 1.3s infinite;
+      filter: drop-shadow(0 0 25px rgba(255, 77, 121, 0.85));
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    #intro h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      margin: 18px 0 8px;
+      color: #ffd6e0;
+    }
+
+    #intro p {
+      font-size: 0.95rem;
+      color: #f4b6c2;
+      margin-bottom: 26px;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ff4d79, #ff758f);
+      color: #fff;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 77, 121, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Main Content */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 117, 143, 0.18);
+      border: 1px solid rgba(255, 153, 178, 0.4);
+      border-radius: 30px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffb3c6;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      line-height: 1.15;
+      background: linear-gradient(to right, #ffe5ec, #ff8fab, #ffe5ec);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: #ffccd5;
+      font-size: 1rem;
+      margin-bottom: 26px;
+      font-weight: 300;
+    }
+
+    /* Polaroid Photo Slideshow */
+    .polaroid-wrap {
+      background: #fff8f9;
+      padding: 12px 12px 20px;
+      border-radius: 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 77, 121, 0.25);
+      transform: rotate(-1.2deg);
+      margin-bottom: 28px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-wrap:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    .slide-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background: #2b0916;
+    }
+
+    .slide-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .slide-box img.active {
+      opacity: 1;
+    }
+
+    .caption {
+      font-family: 'Dancing Script', cursive;
+      color: #590d22;
+      font-size: 1.45rem;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(89, 13, 34, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #c9184a;
+      width: 22px;
+      border-radius: 10px;
+    }
+
+    /* Love Message Card */
+    .message-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 179, 198, 0.3);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: left;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      margin-bottom: 24px;
+    }
+
+    .message-card p {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #fff0f3;
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    .message-card p:first-child {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #ffb3c6;
+    }
+
+    .message-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      margin-top: 18px;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      color: #ffb3c6;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: rgba(255, 204, 213, 0.7);
+      margin-top: 10px;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 90;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Intro Surprise Screen -->
+  <div id="intro">
+    <div class="intro-heart" onclick="openSurprise()">❤️</div>
+    <h2>Hey Anvi...</h2>
+    <p>I made a little New Year surprise just for you ✨</p>
+    <button class="open-btn" onclick="openSurprise()">Tap to Open 💌</button>
+  </div>
+
+  <!-- Main Romantic Page -->
+  <div class="container" id="mainContent">
+    <div class="badge">Happy New Year 2027 ✨</div>
+    <h1>For My Dearest Anvi</h1>
+    <div class="sub">From Chiranshu, with all my heart ❤️</div>
+
+    <!-- Polaroid Slideshow -->
+    <div class="polaroid-wrap" onclick="nextSlide()">
+      <div class="slide-box">
+        <img src="1000119933.jpg" class="active" alt="Us together" />
+        <img src="1000119600.jpg" alt="Cute moment" />
+        <img src="1000119599.jpg" alt="Holding hands" />
+      </div>
+      <div class="caption" id="photoCaption">My favorite smile ❤️</div>
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Message Card -->
+    <div class="message-card">
+      <p>Happy New Year, my love! ❤️✨</p>
+      <p>
+        I just want you to know how special you are to me. Thank you for being a beautiful part of my life. No matter what this new year brings, I hope we keep making memories, laughing together, supporting each other and growing closer every day.
+      </p>
+      <p>
+        I don't need a perfect year, I just want another year with you in it. May this year bring you endless happiness, success and everything your heart wishes for.
+      </p>
+      <p>
+        I hope I get to celebrate many more New Years with you. I love you so much! ❤️🫶🏻
+      </p>
+      <div class="signature">— Yours, Chiranshu ❤️</div>
+    </div>
+
+    <div class="footer-note">Tap the photo to switch memories • Forever &amp; Always ✨</div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide-box img');
+    const dots = document.querySelectorAll('.dot');
+    const caption = document.getElementById('photoCaption');
+    const captions = [
+      "My favorite smile ❤️",
+      "Forever my safe place 🥰",
+      "Holding your hand into 2027 ✨"
+    ];
+    let current = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      slides.forEach((img, i) => img.classList.toggle('active', i === index));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      caption.textContent = captions[index];
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function openSurprise() {
+      document.getElementById('intro').classList.add('hide');
+      document.getElementById('mainContent').classList.add('show');
+      launchConfetti();
+      slideTimer = setInterval(nextSlide, 3500);
+    }
+
+    // Floating hearts
+    const heartsBg = document.getElementById('heartsBg');
+    const heartSymbols = ['❤️', '💖', '💕', '💗', '✨'];
+    for (let i = 0; i < 20; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-particle';
+      h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 18) + 'px';
+      h.style.animationDuration = (7 + Math.random() * 8) + 's';
+      h.style.animationDelay = (Math.random() * 6) + 's';
+      heartsBg.appendChild(h);
+    }
+
+    // Confetti burst
+    function launchConfetti() {
+      const colors = ['#ff4d79', '#ffb3c6', '#ffd166', '#ffffff', '#ff758f'];
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        c.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5500);
+      }
+    }
+  </script>
+</body>
+</html>
